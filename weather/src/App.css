@@ -1,0 +1,138 @@
+:root{
+  --bg1:#0A174E;   /* deep navy */
+  --bg2:#050a2a;   /* darker navy */
+  --glass:rgba(10,23,78,.55); /* frosted glass navy */
+  --stroke:rgba(245,208,66,.25); /* golden borders */
+  --txt:#F5D042;   /* golden text */
+  --muted:#cbb94c; /* softer gold */
+  --accent:#F5D042; /* gold accent */
+  --good:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+}
+
+*{box-sizing:border-box }
+html,body{height:100%; width: 100%; background:var(--bg1)}
+
+.app{ min-width:2100px; display:flex; }
+
+body{
+  margin:0; 
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; 
+  color:var(--txt);
+  background: radial-gradient(
+      1200px 800px at 70% -10%, 
+      #14246a 0%, 
+      var(--bg2) 60%
+    ), 
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+/* Header */
+header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:20px 24px; position:sticky; top:0; backdrop-filter:saturate(140%) blur(12px);
+  background:linear-gradient(180deg, rgba(10,23,78,.85), rgba(10,23,78,.55));
+  border-bottom:1px solid var(--stroke); z-index:10;
+}
+
+/* Search */
+.search{display:flex; gap:10px; margin:18px;}
+.search input{
+  flex:1; padding:14px 16px; border-radius:16px; border:1px solid var(--stroke); 
+  background:var(--glass); color:var(--txt); outline:none; font-size:16px; 
+  transition:box-shadow .2s, border-color .2s;
+}
+.search input:focus{
+  box-shadow:0 0 0 4px rgba(245,208,66,.25); border-color:var(--accent);
+}
+
+/* Buttons */
+.btn{
+  padding:12px 16px; border-radius:14px; 
+  background:linear-gradient(135deg, var(--accent), #fff07c);
+  border:0; color:var(--bg1); font-weight:700; cursor:pointer; 
+  box-shadow:0 10px 22px rgba(245,208,66,.35);
+}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{
+  background:var(--glass); border:1px solid var(--stroke); 
+  box-shadow:none; font-weight:600; color:var(--txt);
+}
+
+/* Main grid */
+main{
+  width:min(1100px, 96vw); margin:24px auto 48px; 
+  display:grid; grid-template-columns:1.2fr .8fr; gap:18px;
+}
+@media (max-width: 900px){ main{grid-template-columns:1fr} }
+
+/* Cards */
+.card{
+  background:linear-gradient(180deg, rgba(10,23,78,.55), rgba(10,23,78,.35));
+  backdrop-filter: blur(16px) saturate(140%);
+  border:1px solid var(--stroke); border-radius:24px; 
+  overflow:hidden; position:relative; width:750px;
+}
+.card .head{
+  display:flex; align-items:center; justify-content:space-between; 
+  padding:18px 20px; border-bottom:1px solid var(--stroke);
+  background:linear-gradient(180deg, rgba(10,23,78,.65), rgba(10,23,78,.3));
+}
+.card .body{padding:30px; margin:auto;}
+
+/* Weather UI */
+.current{display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:10px;}
+@media (max-width: 640px){ .current{grid-template-columns:1fr} }
+.temp{font-size:96px; font-weight:800; line-height:1; letter-spacing:-2px}
+.desc{display:flex; align-items:center; gap:10px}
+
+.kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px;}
+@media (max-width: 640px){ .kpi{grid-template-columns:repeat(2,1fr)} }
+
+.pill{
+  margin:10px; padding:20px; width:120px; 
+  border:1px solid var(--stroke); border-radius:16px; 
+  background:var(--glass); backdrop-filter: blur(10px);
+}
+.pill .label{font-size:12px; color:var(--muted)}
+.pill .value{font-weight:700; font-size:18px}
+
+/* Hourly / Daily */
+.hourly, .daily{display:flex; gap:10px; overflow:auto; padding-bottom:6px}
+.chip{
+  min-width:90px; padding:10px; border-radius:14px; 
+  border:1px solid var(--stroke); text-align:center; 
+  background:var(--glass); backdrop-filter: blur(8px);
+}
+.chip .t{font-weight:700}
+.chip .i{margin:8px 0}
+
+/* History */
+.history{display:flex; flex-wrap:wrap; gap:8px}
+.history .hbtn{
+  padding:8px 12px; border-radius:999px; border:1px solid var(--stroke); 
+  background:var(--glass); cursor:pointer; backdrop-filter: blur(6px);
+}
+
+/* Footer */
+footer{
+  width:min(1100px, 96vw); margin:18px auto 60px; 
+  color:var(--muted); text-align:center;
+}
+
+/* Icons */
+.icon{width:80px; height:80px}
+.icon.sm{width:32px; height:32px}
+.spin{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Toast */
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%); 
+  padding:12px 16px; border-radius:10px; 
+  background:rgba(10,23,78,.75); border:1px solid var(--stroke); 
+  display:none; color:var(--txt); backdrop-filter: blur(12px);
+}
+.show{display:inline-block}
